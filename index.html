@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e7490" />
+  <meta name="description" content="Health & Community Grant Support Program — Check your eligibility for up to $250,000 in grant assistance." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Health & Community Grant Support Program" />
+  <meta property="og:description" content="Check your eligibility for up to $250,000 in grant assistance. Free, secure, results in 60 seconds." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+
+  <!-- Dark mode flash prevention -->
+  <script>
+    (function(){
+      var m = localStorage.getItem('colorMode');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (m === 'dark' || (!m && sys)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="8e6edd9c-01b4-4af4-98cc-531d41ae4935"></script>
+
+  <title>Health & Community Grant Portal</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

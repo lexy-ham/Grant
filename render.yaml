@@ -1,0 +1,44 @@
+# Render.com deployment configuration (secondary/fallback)
+# Primary deployment: Zevcloud.com (see zevcloud.json)
+
+services:
+  - type: web
+    name: grant-portal
+    runtime: node
+    region: oregon
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MONGODB_URI
+        fromDatabase:
+          name: grant-mongo
+          property: connectionString
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: APP_URL
+        sync: false
+    autoDeploy: true
+
+databases:
+  - name: grant-mongo
+    databaseName: grant_portal
+    plan: free
+    region: oregon

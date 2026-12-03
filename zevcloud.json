@@ -1,0 +1,45 @@
+{
+  "name": "grant-portal",
+  "version": "11.0.0",
+  "description": "Health & Community Grant Support Program — v11",
+  "runtime": "node20",
+  "build": {
+    "command": "npm install && npm run build",
+    "output": "dist"
+  },
+  "start": "node server.js",
+  "port": 3000,
+  "env": [
+    "VITE_SUPABASE_URL",
+    "VITE_SUPABASE_ANON_KEY",
+    "JWT_SECRET",
+    "BREVO_API_KEY",
+    "MONGODB_URI",
+    "SMTP_HOST",
+    "SMTP_PORT",
+    "SMTP_USER",
+    "SMTP_PASS",
+    "ADMIN_EMAIL",
+    "ADMIN_PASSWORD",
+    "FROM_EMAIL",
+    "FROM_NAME",
+    "APP_URL",
+    "FRONTEND_ORIGIN"
+  ],
+  "healthCheck": {
+    "path": "/api/health",
+    "interval": 30,
+    "timeout": 10
+  },
+  "scaling": {
+    "min": 1,
+    "max": 3,
+    "targetCPU": 70
+  },
+  "staticFiles": {
+    "directory": "dist",
+    "spa": true
+  },
+  "domains": [],
+  "regions": ["us-east-1"]
+}

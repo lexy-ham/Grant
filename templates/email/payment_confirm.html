@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Received — Processing Your Grant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .wrapper { max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+    .header { background: linear-gradient(135deg, #7c3aed 0%, #0e7490 100%); border-radius: 16px 16px 0 0; padding: 32px 40px; text-align: center; }
+    .header-icon { font-size: 48px; margin-bottom: 12px; }
+    .header-title { font-size: 22px; font-weight: 900; color: #ffffff; }
+    .header-sub { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 6px; }
+    .body { background: #ffffff; padding: 40px; }
+    .footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px 40px; text-align: center; border-radius: 0 0 16px 16px; }
+    .footer p { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+    .footer a { color: #7c3aed; text-decoration: none; }
+    p { color: #475569; line-height: 1.7; font-size: 15px; margin-bottom: 16px; }
+    h2 { color: #0f172a; font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+    .receipt { background: #fafafa; border: 2px dashed #e2e8f0; border-radius: 16px; padding: 24px; margin: 20px 0; }
+    .receipt-title { font-size: 12px; color: #94a3b8; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-align: center; margin-bottom: 16px; }
+    .receipt-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .receipt-row:last-child { border-bottom: none; }
+    .receipt-row .label { color: #94a3b8; }
+    .receipt-row .value { color: #1e293b; font-weight: 700; }
+    .processing { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 20px; margin: 20px 0; display: flex; align-items: flex-start; gap: 12px; }
+    .processing-icon { font-size: 20px; }
+    .processing-text { font-size: 14px; color: #14532d; line-height: 1.5; }
+    .timer { text-align: center; background: linear-gradient(135deg, #7c3aed, #0e7490); border-radius: 12px; padding: 20px; color: white; margin: 20px 0; }
+    .timer-label { font-size: 12px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .timer-value { font-size: 28px; font-weight: 900; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="header-icon">📦</div>
+      <div class="header-title">Payment Received!</div>
+      <div class="header-sub">Your grant is now being processed</div>
+    </div>
+    <div class="body">
+      <h2>Thank you, {{NAME}}!</h2>
+      <p>We have received your upgrade payment and your grant application is now in our processing queue. Our admin team will review and approve your account within the timeframe below.</p>
+
+      <div class="receipt">
+        <div class="receipt-title">Payment Receipt</div>
+        <div class="receipt-row"><span class="label">Account Tier</span><span class="value">{{TIER}}</span></div>
+        <div class="receipt-row"><span class="label">Payment Amount</span><span class="value">{{AMOUNT}}</span></div>
+        <div class="receipt-row"><span class="label">Status</span><span class="value" style="color:#0e7490;">Under Review</span></div>
+        <div class="receipt-row"><span class="label">Expected Processing</span><span class="value">{{PROCESSING_TIME}}</span></div>
+      </div>
+
+      <div class="timer">
+        <div class="timer-label">Estimated Processing Time</div>
+        <div class="timer-value">{{PROCESSING_TIME}}</div>
+      </div>
+
+      <div class="processing">
+        <span class="processing-icon">✅</span>
+        <div class="processing-text">
+          <strong>What happens next:</strong><br/>
+          Once your payment is verified, you will receive an approval email with instructions to withdraw your grant funds. Keep an eye on your inbox and check your dashboard regularly.
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:#94a3b8;text-align:center;">
+        Questions? Contact us on <a href="https://wa.me/19040403574" style="color:#7c3aed;">WhatsApp</a> or email <a href="mailto:grant@gmail.com" style="color:#7c3aed;">grant@gmail.com</a>
+      </p>
+    </div>
+    <div class="footer">
+      <p>© {{YEAR}} Health &amp; Community Grant Program. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

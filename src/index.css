@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 96%;
+    --foreground: 220 30% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+    --primary: 187 85% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 33% 94%;
+    --secondary-foreground: 220 30% 15%;
+    --muted: 210 20% 90%;
+    --muted-foreground: 200 20% 45%;
+    --accent: 187 85% 28%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 85%;
+    --input: 210 20% 85%;
+    --ring: 187 85% 28%;
+    --radius: 0.75rem;
+    --brand: #0e7490;
+    --brand-dark: #0c4a6e;
+  }
+
+  .dark {
+    --background: 220 30% 7%;
+    --foreground: 210 20% 90%;
+    --card: 220 25% 11%;
+    --card-foreground: 210 20% 90%;
+    --popover: 220 25% 11%;
+    --popover-foreground: 210 20% 90%;
+    --primary: 187 75% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 25% 14%;
+    --secondary-foreground: 210 20% 80%;
+    --muted: 220 25% 16%;
+    --muted-foreground: 210 15% 55%;
+    --accent: 187 75% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 20%;
+    --input: 220 20% 18%;
+    --ring: 187 75% 45%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Syne', sans-serif;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #0e7490; border-radius: 99px; }
+.dark ::-webkit-scrollbar-thumb { background: #0891b2; }
+
+/* ── Global smooth transitions (exclude transform/layout heavy) ── */
+*, *::before, *::after {
+  transition-property: color, background-color, border-color, opacity, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Keyframes ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes clockPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.04); opacity: 0.85; }
+}
+@keyframes digitFlip {
+  0%   { transform: rotateX(0deg); }
+  50%  { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pingOnce {
+  0%   { transform: scale(1); opacity: 1; }
+  80%  { transform: scale(2); opacity: 0; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* ── Utility classes ── */
+.animate-fade-up         { animation: fadeUp 0.5s ease both; }
+.animate-fade-in         { animation: fadeIn 0.4s ease both; }
+.animate-scale-in        { animation: scaleIn 0.35s ease both; }
+.animate-slide-left      { animation: slideInLeft 0.4s ease both; }
+.animate-slide-right     { animation: slideInRight 0.4s ease both; }
+.animate-float           { animation: float 3s ease-in-out infinite; }
+.animate-clock-pulse     { animation: clockPulse 2s ease-in-out infinite; }
+.animate-gradient        { background-size: 200% 200%; animation: gradientShift 4s ease infinite; }
+.animate-ticker          { animation: ticker 30s linear infinite; }
+.animate-spin-slow       { animation: spin-slow 8s linear infinite; }
+.animate-ping-once       { animation: pingOnce 1s ease-out forwards; }
+
+.shimmer-bg {
+  background: linear-gradient(90deg, #f0f4f8 25%, #e8edf2 50%, #f0f4f8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+.dark .shimmer-bg {
+  background: linear-gradient(90deg, #1e2a3a 25%, #243040 50%, #1e2a3a 75%);
+  background-size: 200% 100%;
+}
+
+/* ── Card glass effect ── */
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+.dark .glass {
+  background: rgba(15,25,40,0.7);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #0e7490, #06b6d4, #0891b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-gold {
+  background: linear-gradient(135deg, #d97706, #f59e0b, #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Stagger delays ── */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ── Page wrapper background ── */
+.page-bg {
+  background: radial-gradient(ellipse at top left, rgba(14,116,144,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at bottom right, rgba(6,182,212,0.06) 0%, transparent 50%),
+              hsl(var(--background));
+}
+.dark .page-bg {
+  background: radial-gradient(ellipse at top left, rgba(14,116,144,0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at bottom right, rgba(6,182,212,0.08) 0%, transparent 50%),
+              hsl(var(--background));
+}
+
+/* ── Ticker pause on hover ── */
+.ticker-wrap:hover .animate-ticker { animation-play-state: paused; }

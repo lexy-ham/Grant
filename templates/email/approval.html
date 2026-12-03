@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Approved — Funds Ready</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .wrapper { max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+    .header { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); border-radius: 16px 16px 0 0; padding: 32px 40px; text-align: center; }
+    .check-icon { width: 72px; height: 72px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 36px; }
+    .header-title { font-size: 24px; font-weight: 900; color: #ffffff; }
+    .header-sub { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 6px; }
+    .body { background: #ffffff; padding: 40px; }
+    .footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px 40px; text-align: center; border-radius: 0 0 16px 16px; }
+    .footer p { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+    .footer a { color: #059669; text-decoration: none; }
+    p { color: #475569; line-height: 1.7; font-size: 15px; margin-bottom: 16px; }
+    h2 { color: #0f172a; font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+    .amount-badge { background: #ecfdf5; border: 2px solid #a7f3d0; border-radius: 16px; padding: 20px; text-align: center; margin: 20px 0; }
+    .amount-label { font-size: 12px; color: #065f46; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .amount-value { font-size: 40px; font-weight: 900; color: #065f46; margin: 8px 0; }
+    .amount-status { font-size: 13px; color: #34d399; font-weight: 700; }
+    .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .label { color: #94a3b8; }
+    .info-row .value { color: #1e293b; font-weight: 600; }
+    .alert { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 16px 20px; margin: 20px 0; font-size: 14px; color: #92400e; }
+    .btn { display: inline-block; background: linear-gradient(135deg, #059669, #0d9488); color: #ffffff !important; font-weight: 700; font-size: 15px; padding: 14px 32px; border-radius: 100px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="check-icon">✅</div>
+      <div class="header-title">Payment Approved!</div>
+      <div class="header-sub">Your grant funds are ready for withdrawal</div>
+    </div>
+    <div class="body">
+      <h2>Congratulations, {{NAME}}! 🎉</h2>
+      <p>Your upgrade payment has been reviewed and <strong>approved</strong> by our admin team. Your grant is now unlocked and available for immediate withdrawal.</p>
+
+      <div class="amount-badge">
+        <div class="amount-label">Grant Amount Available</div>
+        <div class="amount-value">{{GRANT_AMOUNT}}</div>
+        <div class="amount-status">✓ APPROVED &amp; READY FOR WITHDRAWAL</div>
+      </div>
+
+      <p>To receive your funds, log in to your dashboard and click the <strong>Withdraw Grant</strong> button. Select your preferred withdrawal method and your funds will be processed within 24 hours.</p>
+
+      <div class="alert">
+        ⚠️ <strong>Important:</strong> Your grant allocation expires if not withdrawn within <strong>72 hours</strong> of approval. Please initiate your withdrawal as soon as possible.
+      </div>
+
+      <p style="text-align:center;margin-top:24px;">
+        <a href="{{DASHBOARD_URL}}" class="btn">💰 Withdraw My Grant Now</a>
+      </p>
+
+      <p style="text-align:center;font-size:13px;color:#94a3b8;margin-top:16px;">
+        Need help? Contact us on <a href="https://wa.me/19040403574" style="color:#059669;">WhatsApp</a> or email <a href="mailto:grant@gmail.com" style="color:#059669;">grant@gmail.com</a>
+      </p>
+    </div>
+    <div class="footer">
+      <p>© {{YEAR}} Health &amp; Community Grant Program. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>
